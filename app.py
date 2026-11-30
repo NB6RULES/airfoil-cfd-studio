@@ -1,6 +1,6 @@
 """
-Airfoil CFD Studio
-==================
+Vortiq AI — Airfoil CFD
+=======================
 Interactive 2D airfoil aerodynamics for aeronautics and motorsport.
 
 - Parametric NACA 4-digit geometry (cosine spacing) with plain trailing-edge flap
@@ -26,24 +26,24 @@ import streamlit as st
 # 1. PAGE SETUP & DESIGN SYSTEM
 # ------------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Airfoil CFD Studio",
+    page_title="Vortiq AI",
     page_icon=":material/air:",
     layout="wide",
     initial_sidebar_state="auto",
 )
 
 # Palette (kept in sync with .streamlit/config.toml)
-BG = "#0B0D11"
-SURFACE = "#151922"
-BORDER = "#232834"
-GRID = "#1A1F29"
-TEXT = "#E6E8EC"
-MUTED = "#8B93A1"
-ACCENT = "#FF6B2C"
-BLUE = "#4DA3FF"
-RED = "#FF5C6C"
-GREEN = "#3DD68C"
-AMBER = "#F5B83D"
+BG = "#0A0B24"
+SURFACE = "#14153A"
+BORDER = "#2B2A66"
+GRID = "#1C1D4A"
+TEXT = "#F3F2FF"
+MUTED = "#A7A3D9"
+ACCENT = "#A463FF"
+BLUE = "#4CC9F0"
+RED = "#FF5C8A"
+GREEN = "#34E0A1"
+AMBER = "#FFC857"
 
 st.markdown(
     f"""
@@ -55,6 +55,10 @@ st.markdown(
 }}
 
 /* Chrome */
+.stApp {{ background:
+    radial-gradient(1100px 560px at 88% -12%, rgba(164,99,255,.20), transparent 62%),
+    radial-gradient(860px 480px at -6% 112%, rgba(76,201,240,.10), transparent 60%),
+    var(--bg); }}
 #MainMenu, footer, [data-testid="stDecoration"] {{ visibility: hidden; height: 0; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
 .block-container {{ padding-top: 2.4rem; padding-bottom: 3rem; max-width: 1360px; }}
@@ -63,8 +67,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stSidebar"] {{ border-right: 1px solid var(--border); }}
 .brand {{ font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text);
           display: flex; align-items: center; gap: .5rem; margin-bottom: .25rem; }}
-.brand .mark {{ width: 22px; height: 22px; border-radius: 6px; background: var(--accent);
-                display: inline-block; clip-path: polygon(0 70%, 100% 20%, 100% 45%, 0 100%); }}
+.brand svg {{ flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(164,99,255,.55)); }}
 .brand-sub {{ font-size: .78rem; color: var(--muted); margin-bottom: .5rem; }}
 .sb-label {{ font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
              font-weight: 600; margin: 1.5rem 0 .35rem; padding-top: 1rem; border-top: 1px solid var(--border); }}
@@ -78,7 +81,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .chip {{ font-size: .78rem; padding: .28rem .65rem; border: 1px solid var(--border); border-radius: 999px;
          color: var(--muted); background: var(--surface); white-space: nowrap; }}
 .chip b {{ color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }}
-.chip.accent {{ border-color: rgba(255,107,44,.45); color: var(--accent); background: rgba(255,107,44,.08); }}
+.chip.accent {{ border-color: rgba(164,99,255,.55); color: #CDB3FF; background: rgba(164,99,255,.12); box-shadow: 0 0 14px rgba(164,99,255,.18); }}
 
 /* KPI cards */
 .kpis {{ display: grid; gap: .75rem; margin: 1.4rem 0 .6rem; }}
@@ -88,7 +91,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .kpis.c1 {{ grid-template-columns: 1fr; margin-top: .4rem; }}
 .legend.stack {{ flex-direction: column; gap: .55rem; margin: .4rem 0 0; }}
 @media (max-width: 1000px) {{ .kpis.c4, .kpis.c5, .kpis.c3 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
-.kpi {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .95rem 1.1rem; }}
+.kpi {{ background: linear-gradient(180deg, rgba(164,99,255,.10), rgba(20,21,58,.75)); border: 1px solid rgba(164,99,255,.25); border-radius: 12px; padding: .95rem 1.1rem; box-shadow: 0 0 22px rgba(164,99,255,.08); }}
 .kpi .label {{ font-size: .76rem; color: var(--muted); font-weight: 500; }}
 .kpi .value {{ font-size: 1.6rem; font-weight: 650; color: var(--text); margin-top: .2rem;
                letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }}
@@ -107,7 +110,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .section-sub {{ font-size: .84rem; color: var(--muted); margin-bottom: .6rem; }}
 .legend {{ display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .8rem; color: var(--muted); margin: .3rem 0 0; }}
 .legend .sw {{ display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: .4rem; vertical-align: middle; }}
-.callout {{ border: 1px solid rgba(245,184,61,.35); background: rgba(245,184,61,.07); color: var(--text);
+.callout {{ border: 1px solid rgba(255,200,87,.35); background: rgba(255,200,87,.07); color: var(--text);
             border-radius: 10px; padding: .7rem .95rem; font-size: .86rem; margin-top: .8rem; }}
 .foot {{ font-size: .76rem; color: var(--muted); margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }}
 </style>
@@ -130,7 +133,7 @@ plt.rcParams.update({
 # Velocity colormap centred on freestream: slow = blue, freestream = neutral, fast = orange
 VELOCITY_CMAP = LinearSegmentedColormap.from_list(
     "velocity",
-    [(0.0, "#0B2550"), (0.28, "#2E6BD6"), (0.5, "#262C38"), (0.75, "#F0803A"), (1.0, "#FFE1B0")],
+    [(0.0, "#1A1670"), (0.28, "#2F7BF0"), (0.5, "#262450"), (0.75, "#FF5C8A"), (1.0, "#FFE3F0")],
 )
 
 
@@ -769,8 +772,14 @@ def on_naca_slider_change():
 
 with st.sidebar:
     st.markdown(
-        '<div class="brand"><span class="mark"></span>Airfoil CFD Studio</div>'
-        '<div class="brand-sub">2D panel-method aerodynamics</div>',
+        '<div class="brand">'
+        '<svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><defs>'
+        '<linearGradient id="vq-grad" x1="0" x2="1"><stop offset="0" stop-color="#4CC9F0"/>'
+        '<stop offset="1" stop-color="#A463FF"/></linearGradient></defs>'
+        '<path d="M2 7 C 8 1, 12 1, 16 7 S 24 13, 28 7" fill="none" stroke="url(#vq-grad)" stroke-width="3" stroke-linecap="round"/>'
+        '<path d="M2 14 C 8 8, 12 8, 16 14 S 24 20, 28 14" fill="none" stroke="url(#vq-grad)" stroke-width="3" stroke-linecap="round" opacity=".6"/>'
+        '</svg>Vortiq AI</div>'
+        '<div class="brand-sub">Airfoil CFD · 2D panel-method aerodynamics</div>',
         unsafe_allow_html=True,
     )
 
@@ -996,7 +1005,7 @@ with tab_flow:
             ax1.plot(x_wake, y_wake, "--", color="#C9B6FF", lw=1.0, alpha=0.7, zorder=12)
 
         if enable_ground_effect:
-            ax1.fill_between([-0.45, 1.75], -0.75, ground_y_coord, color="#12151B", zorder=14)
+            ax1.fill_between([-0.45, 1.75], -0.75, ground_y_coord, color="#0E0C2A", zorder=14)
             ax1.plot([-0.45, 1.75], [ground_y_coord, ground_y_coord], color=AMBER, lw=1.8, zorder=15)
 
         ax1.set_xlim(-0.45, 1.75)
@@ -1058,7 +1067,7 @@ with tab_cp:
                               showlegend=False, hoverinfo="skip"))
     fig2.add_trace(go.Scatter(x=x_u_s, y=cp_u_s, mode="lines", name=upper_label,
                               line=dict(color=BLUE, width=2.4), fill="tonexty",
-                              fillcolor="rgba(77,163,255,0.10)",
+                              fillcolor="rgba(76,201,240,0.10)",
                               hovertemplate="Cp %{y:.3f}<extra>Upper</extra>"))
     fig2.add_trace(go.Scatter(x=x_l_s, y=cp_l_s, mode="lines", name=lower_label,
                               line=dict(color=RED, width=2.4),
@@ -1226,7 +1235,7 @@ Below $h/c \\approx 0.12$ the boundary layer chokes the channel and the gain dro
 """)
 
 st.markdown(
-    '<div class="foot">Airfoil CFD Studio · Hess–Smith panel method with empirical viscous corrections · '
+    '<div class="foot">Vortiq AI · Hess–Smith panel method with empirical viscous corrections · '
     'NumPy, SciPy, Matplotlib, Plotly</div>',
     unsafe_allow_html=True,
 )
