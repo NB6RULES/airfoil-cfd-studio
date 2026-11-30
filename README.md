@@ -1,4 +1,4 @@
-# 🏎️ Airfoil CFD Studio (2D Aerodynamics, Motorsport & CAD)
+# 🏎️ Vortiq AI — Airfoil CFD (2D Aerodynamics, Motorsport & CAD)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.30%2B-FF4B4B.svg)](https://streamlit.io/)

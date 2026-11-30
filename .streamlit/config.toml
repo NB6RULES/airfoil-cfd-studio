@@ -1,19 +1,19 @@
 [theme]
 base = "dark"
-primaryColor = "#FF6B2C"
-backgroundColor = "#0B0D11"
-secondaryBackgroundColor = "#151922"
-textColor = "#E6E8EC"
+primaryColor = "#A463FF"
+backgroundColor = "#0A0B24"
+secondaryBackgroundColor = "#14153A"
+textColor = "#F3F2FF"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 baseRadius = "10px"
-borderColor = "#232834"
+borderColor = "#2B2A66"
 showWidgetBorder = true
 
 [theme.sidebar]
-backgroundColor = "#0F1218"
-secondaryBackgroundColor = "#151922"
-borderColor = "#232834"
+backgroundColor = "#0D0E2C"
+secondaryBackgroundColor = "#14153A"
+borderColor = "#2B2A66"
 
 [client]
 toolbarMode = "minimal"
